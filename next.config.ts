@@ -41,6 +41,16 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Public handover pages (/h/<token>): same secret-token rules — the
+        // URL reveals the pickup code.
+        source: "/h/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      {
         // The tracking API response (via the /api/v1 proxy) carries the
         // delivery code itself.
         source: "/api/v1/track/:path*",
