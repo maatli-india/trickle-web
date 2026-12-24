@@ -11,7 +11,7 @@ export default function CancellationPolicyPage() {
     <LegalPage
       eyebrow="Trickle policy"
       title="Cancellation & Refund Policy"
-      updated="1 October 2026"
+      updated="25 December 2026"
       intro="What happens to your refund and your reliability score depends on who cancels and when. This page covers every case."
       sections={[
         { href: "#free", label: "Free cancellation" },
@@ -59,6 +59,10 @@ export default function CancellationPolicyPage() {
           <li>A late cancellation, an emergency after pickup, a cancelled trip with confirmed requests, a no-show, or a repeated major edit all count against it, in roughly that order of severity.</li>
           <li>A verified genuine emergency (reviewed by support) is excluded from your score entirely.</li>
         </LegalList>
+      </LegalSection>
+
+      <LegalSection id="rides" title="9. Shared rides">
+        <p>Riders and drivers can cancel a ride booking in the app. Please cancel as early as you can so the seat can go to someone else. Ride payments are made directly to the driver, so Trickle has no fee to refund; agree any refund of a contribution already paid directly with the driver. A no-show reported on a ride counts against your reliability score only after Trickle Support confirms it, and repeated late cancellations may lead to restrictions on your account.</p>
       </LegalSection>
     </LegalPage>
   );

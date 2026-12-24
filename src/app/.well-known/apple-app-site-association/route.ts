@@ -1,6 +1,7 @@
-// iOS Universal Links: lets https://<this host>/track/<token> open the
-// Trickle app when it's installed. Only /track/* is claimed — /t/* (shared
-// trips) does its own trickle:// handoff and must keep opening in the browser.
+// iOS Universal Links: lets https://<this host>/track/<token>, /r/<rideId>
+// (shared rides) and /t/<planId> (shared trips) open the Trickle app when
+// it's installed. Without the app the same links open the pages here, which
+// still try a trickle:// handoff and show the store buttons.
 //
 // Read at request time (not build time) so one Docker image serves every
 // env: APPLE_TEAM_ID / IOS_BUNDLE_ID are plain runtime env vars.
@@ -16,8 +17,8 @@ export function GET() {
         details: [
           {
             appIDs: [`${teamId}.${bundleId}`],
-            components: [{ "/": "/track/*" }],
-            paths: ["/track/*"],
+            components: [{ "/": "/track/*" }, { "/": "/r/*" }, { "/": "/t/*" }],
+            paths: ["/track/*", "/r/*", "/t/*"],
           },
         ],
       },

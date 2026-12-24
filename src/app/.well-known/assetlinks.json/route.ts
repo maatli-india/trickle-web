@@ -1,6 +1,6 @@
-// Android App Links: lets https://<this host>/track/<token> open the Trickle
-// app when it's installed (the app's intent filter must claim /track/ with
-// android:autoVerify="true").
+// Android App Links: lets https://<this host>/track/<token>, /r/<rideId> and
+// /t/<planId> open the Trickle app when it's installed (the app's intent
+// filter claims those prefixes with android:autoVerify="true").
 //
 // Read at request time (not build time) so one Docker image serves every
 // env. ANDROID_SHA256_CERT_FINGERPRINTS is a comma-separated list of signing

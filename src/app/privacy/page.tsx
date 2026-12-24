@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       eyebrow="Trickle privacy"
       title="Privacy Policy"
-      updated="27 November 2026"
+      updated="25 December 2026"
       intro="This policy explains how Trickle handles information when you use our mobile app, website, and people-powered delivery services. We collect what we need to help a parcel follow the journey, keep users safe, and support payments and disputes."
       sections={[
         { href: "#overview", label: "Overview" },
@@ -35,6 +35,11 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection id="information" title="2. Information we collect">
         <p><strong>Account information:</strong> phone number, OTP verification records, name, email address, date of birth, gender where provided, profile photo, referral information, and identity-verification details. If you complete selfie-based photo verification, see <a className="font-semibold text-[#e85b43] underline" href="#biometric">Section 7</a> for exactly what that involves and why the selfie itself is never stored.</p>
+        <p><strong>Shared-ride information:</strong> rides you offer or book, including route, pickup and drop points, date and time, seats and seat price, booking status, check-ins, cancellations, no-show reports, and ratings. If you offer rides, we also collect your vehicle details: type (car or two-wheeler), make and model, colour, and registration number. Registration numbers are shown to riders you have accepted so they can recognise your vehicle.</p>
+        <p><strong>Identity verification:</strong> identity verification is optional. If you verify with DigiLocker, we receive your name and date of birth from DigiLocker to check that they match your profile, and keep the result. If you scan or upload the Secure QR code on your Aadhaar, we check its UIDAI digital signature and that the name matches your profile. We then keep the result, the last four digits of the Aadhaar number, and a one-way hash used to stop the same Aadhaar being used on more than one account, and fill in your date of birth and gender if your profile does not have them. We do not keep the QR code, the Aadhaar photo, the full Aadhaar number, or your address.</p>
+        <p><strong>Tickets you scan:</strong> when you scan or upload a boarding pass to fill in a trip, your phone reads the barcode and the printed date and time, and sends them to our servers to look up the airports and flight date. The barcode also contains your name and booking reference; we use only the route, date, and time, and do not store or log the barcode. When you paste a train ticket SMS, your phone reads it and sends only the station codes, date, and departure time; we never receive your name, PNR, or seat. Scanned images and PDFs never leave your phone.</p>
+        <p><strong>Contacts you pick:</strong> when you tap <strong>From Contacts</strong>, you choose one contact in your phone&rsquo;s picker, and only that person&rsquo;s name and phone number are used, to fill in a receiver or handover person. We do not upload your address book. On Android this needs the contacts permission, which the app asks for only when you tap the picker.</p>
+        <p><strong>Calls:</strong> when you call another user, or a handover or receiver contact, through the app, our telephony partner connects the call through a masked number. We keep a record that the call was set up, the numbers involved, and the time, for safety and support.</p>
         <p><strong>Delivery information:</strong> parcel descriptions, pickup and drop locations, route coordinates, travel dates, delivery deadlines, parcel images or attachments, agreed prices, handoff confirmations, ratings, reports, and support history.</p>
         <p><strong>Messages and content:</strong> chat messages, attachments, shared location pins, reports, and other content you submit through the service.</p>
         <p><strong>Payment and payout information:</strong> payment status, transaction identifiers, refund information, payout status, and bank-account details needed for traveler payouts. Payment credentials are handled by our payment provider where possible.</p>
@@ -49,6 +54,8 @@ export default function PrivacyPolicyPage() {
         <LegalList>
           <li>Create and secure accounts using phone verification and session controls.</li>
           <li>Suggest routes, match parcel requests with travel plans, and coordinate handoffs.</li>
+          <li>Show shared rides on your route, manage seat bookings, and help drivers and riders find each other.</li>
+          <li>Connect masked calls without showing anyone&rsquo;s real phone number.</li>
           <li>Show travellers on the route and pre-fill your request when you start from a Thela food reel.</li>
           <li>Process delivery payments, refunds, traveler payouts, and payment support.</li>
           <li>Send transactional notifications about OTPs, requests, matches, payments, handoffs, and support.</li>
@@ -64,7 +71,9 @@ export default function PrivacyPolicyPage() {
       <LegalSection id="sharing" title="4. How we share information">
         <p>We share information only as needed to provide the service, protect users, or meet legal obligations. Depending on the feature, recipients may include:</p>
         <LegalList>
-          <li>Other Trickle users involved in the same parcel, travel plan, match, or conversation. We show only information needed for coordination and safety.</li>
+          <li>Other Trickle users involved in the same parcel, travel plan, ride, match, or conversation. We show only information needed for coordination and safety. Phone numbers are not shown; calls go through a masked number.</li>
+          <li>Our telephony partner (Exotel), to connect masked calls.</li>
+          <li>DigiLocker, when you choose to verify your identity with it.</li>
           <li>Service providers for hosting, databases, file storage, email, SMS, push notifications, maps and address search, and customer support.</li>
           <li>PayU or another approved payment provider for physical delivery payments, refunds, and traveler payouts.</li>
           <li>Advertising and analytics partners: Google for app and website analytics and ad measurement, and Meta for website measurement and advertising, limited to the information described in <a className="font-semibold text-[#e85b43] underline" href="#advertising">Section 5</a>.</li>
@@ -101,7 +110,7 @@ export default function PrivacyPolicyPage() {
       </LegalSection>
 
       <LegalSection id="biometric" title="7. Photo Verified badge (selfie check) and face data">
-        <p><strong>What it is.</strong> The optional &ldquo;Photo Verified&rdquo; badge shows other users that your profile photo is a real, recent photo of you. It only checks that a live selfie matches your profile photo. It does not verify your legal identity; identity verification is a separate, DigiLocker-based process.</p>
+        <p><strong>What it is.</strong> The optional &ldquo;Photo Verified&rdquo; badge shows other users that your profile photo is a real, recent photo of you. It only checks that a live selfie matches your profile photo. It does not verify your legal identity; identity verification is a separate process using DigiLocker or your Aadhaar Secure QR (see Section 2).</p>
         <p><strong>What face data we collect.</strong> Only if you choose to start the check, we collect one live selfie taken with your front camera at that moment. We compare it with the profile photo already on your account. We do not collect face data from anyone else, from your photo library, or at any other time.</p>
         <p><strong>How it is used.</strong> The selfie is uploaded over an encrypted connection to our own secure file storage, which runs on Amazon Web Services (Amazon S3), and sent, together with your profile photo, to Amazon Web Services&rsquo; Rekognition service, which acts as our service provider. Rekognition checks that the selfie shows exactly one clear, unobscured face and returns a similarity score for the two photos. We use that score for one purpose only: to decide whether to show the Photo Verified badge on your profile. Face data is never used for advertising, tracking, profiling, identifying you to others, or training any model.</p>
         <p><strong>What we keep.</strong> We keep only a yes/no Photo Verified status and the time it was granted. We do not store the selfie, a face template, a faceprint, facial measurements, or the similarity score, and we do not create or keep any face collection at AWS.</p>
@@ -154,7 +163,7 @@ export default function PrivacyPolicyPage() {
       </LegalSection>
 
       <LegalSection id="children" title="14. Children">
-        <p>Trickle is intended for adults and is not directed to children. We do not knowingly collect personal information from children. Contact us if you believe a child has provided information so we can investigate and remove it where appropriate.</p>
+        <p>Trickle is only for people aged 18 or over and is not directed to children. We do not knowingly collect personal information from children. Contact us if you believe a child has provided information so we can investigate and remove it where appropriate.</p>
       </LegalSection>
 
       <LegalSection id="changes" title="15. Changes to this policy">

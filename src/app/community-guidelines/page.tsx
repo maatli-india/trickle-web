@@ -11,7 +11,7 @@ export default function CommunityGuidelinesPage() {
     <LegalPage
       eyebrow="Trickle community"
       title="Community Guidelines"
-      updated="5 August 2026"
+      updated="25 December 2026"
       intro="Trickle works when people communicate honestly and treat one another with care. These guidelines apply to profiles, trips, parcel requests, photos, messages, payments, and offline handoffs arranged through the service."
       sections={[
         { href: "#honest", label: "Be honest" },
@@ -44,15 +44,24 @@ export default function CommunityGuidelinesPage() {
         </LegalList>
       </LegalSection>
 
-      <LegalSection id="report" title="5. Report problems">
+      <LegalSection id="rides" title="5. On shared rides">
+        <LegalList>
+          <li>Offer only rides you are already making, and only seats your vehicle can legally carry.</li>
+          <li>Keep your vehicle details accurate, arrive on time, and drive safely and sober.</li>
+          <li>Riders and drivers: no harassment, unwanted contact after the ride, or pressure to change route or price.</li>
+          <li>Settle only the agreed seat contribution. Do not ask for extra money during the ride.</li>
+        </LegalList>
+      </LegalSection>
+
+      <LegalSection id="report" title="6. Report problems">
         <p>Use Support to report threats, prohibited items, fraud, impersonation, unsafe meetings, discrimination, spam, or privacy violations. Include the relevant request or trip context without uploading unnecessary sensitive information.</p>
       </LegalSection>
 
-      <LegalSection id="enforcement" title="6. Enforcement">
+      <LegalSection id="enforcement" title="7. Enforcement">
         <p>Trickle may remove content, warn users, restrict communication, cancel requests, hold payments, suspend accounts, or cooperate with lawful requests from authorities. Enforcement considers severity, evidence, repeated behaviour, and immediate safety risk. You can raise an appeal through Support.</p>
       </LegalSection>
 
-      <LegalSection id="contact" title="7. Contact us">
+      <LegalSection id="contact" title="8. Contact us">
         <p>For questions about these guidelines or to report a concern, email <a className="font-semibold text-[#e85b43] underline" href="mailto:support@trickle.org.in">support@trickle.org.in</a>.</p>
       </LegalSection>
     </LegalPage>
